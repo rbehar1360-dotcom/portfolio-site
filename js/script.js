@@ -26,6 +26,7 @@ if (form && status) {
       const captchaResponse = grecaptcha.getResponse();
       if (!captchaResponse) {
         status.textContent = "Please complete the CAPTCHA before sending your inquiry.";
+        status.className = "error";
         return;
       }
     }
@@ -34,6 +35,7 @@ if (form && status) {
     submitButton.disabled = true;
     submitButton.textContent = "Sending...";
     status.textContent = "";
+    status.className = "";
 
     try {
       const response = await fetch(form.action, {
@@ -44,10 +46,12 @@ if (form && status) {
       if (!response.ok) throw new Error("Submission failed");
 
       status.textContent = "Your inquiry was sent successfully.";
+      status.className = "success";
       form.reset();
       if (typeof grecaptcha !== "undefined") grecaptcha.reset();
     } catch (error) {
       status.textContent = "The inquiry could not be sent. Please try again or verify the form setup.";
+      status.className = "error";
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = "Send inquiry";
